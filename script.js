@@ -1,26 +1,27 @@
 function toggleLanguage() {
     const currentLang = document.documentElement.lang;
     if (currentLang === "en") {
-        document.documentElement.lang = "kn"; // Change to Kannada
+        document.documentElement.lang = "kn";
         document.querySelectorAll("h2, p, a").forEach(el => {
+            if (el.classList.contains("temple-hundi-cta")) return;
             if (el.classList.contains('about-section-text')) {
-                el.innerHTML = translateAboutToKannada(); // Use innerHTML to preserve bold tags
+                el.innerHTML = translateAboutToKannada();
             } else {
-                el.textContent = translateToKannada(el.textContent); // General translation for other text
+                el.textContent = translateToKannada(el.textContent);
             }
         });
     } else {
-        document.documentElement.lang = "en"; // Change back to English
+        document.documentElement.lang = "en";
         document.querySelectorAll("h2, p, a").forEach(el => {
+            if (el.classList.contains("temple-hundi-cta")) return;
             if (el.classList.contains('about-section-text')) {
-                el.innerHTML = translateAboutToEnglish(); // Use innerHTML to preserve bold tags
+                el.innerHTML = translateAboutToEnglish();
             } else {
-                el.textContent = translateToEnglish(el.textContent); // General translation for other text
+                el.textContent = translateToEnglish(el.textContent);
             }
         });
     }
 }
-
 function translateToKannada(text) {
     const translations = {
         "Welcome to Shri Varasiddhi Vinayaka Temple": "ಶ್ರೀ ವರಸಿದ್ಧಿ ವಿನಾಯಕ ದೇವಸ್ಥಾನಕ್ಕೆ ಸ್ವಾಗತ",
