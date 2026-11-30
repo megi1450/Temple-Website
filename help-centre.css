@@ -1,0 +1,28 @@
+/* Resident Help Centre — matches the temple burgundy, cream and gold visual system */
+.help-button{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#632b35;border:1px solid rgba(99,43,53,.22);border-radius:999px;padding:8px 12px;font-weight:700;background:#fffdf8;white-space:nowrap;transition:background .2s ease,transform .2s ease}
+.help-button:hover{background:#f4eadb;transform:translateY(-1px)}
+.help-button>span:first-child{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#632b35;color:#fff;font-size:14px;font-weight:800}
+.help-button__label{font-size:13px}
+.help-fab{position:fixed;right:18px;bottom:22px;z-index:1200;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#632b35;color:#fff;text-decoration:none;font:800 25px/1 Georgia,serif;box-shadow:0 6px 22px rgba(42,20,24,.28);border:2px solid #f3e8d4;transition:transform .2s ease,background .2s ease}
+.help-fab:hover{background:#7b3945;transform:translateY(-3px)}
+.help-page{max-width:1080px;margin:0 auto;padding:clamp(22px,5vw,56px) clamp(16px,4vw,34px) 70px;color:#403438}
+.help-hero{background:linear-gradient(135deg,#f8f0e3,#fffdf8);border:1px solid #e8ddca;border-radius:24px;padding:clamp(24px,5vw,48px);margin-bottom:28px}
+.help-kicker{color:#a68a57;letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:800}
+.help-hero h1{font:700 clamp(32px,5vw,52px)/1.08 Georgia,serif;color:#4b222c;margin:12px 0}
+.help-hero p{font-size:17px;line-height:1.7;color:#70666a;max-width:700px}
+.help-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.help-action{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700;border:1px solid #632b35;color:#632b35;background:#fff}
+.help-action--primary{background:#632b35;color:#fff}
+.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 34px}
+.help-card{background:#fff;border:1px solid #e8e1d6;border-radius:18px;padding:22px;box-shadow:0 5px 20px rgba(49,30,34,.045)}
+.help-card h2{font:700 21px/1.25 Georgia,serif;color:#4b222c;margin:0 0 10px}
+.help-card p,.help-card li{font-size:14px;line-height:1.7;color:#6e6668}
+.help-card ul{padding-left:20px;margin:10px 0 0}
+.help-step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f4eadb;color:#805e35;font-weight:800;margin-right:8px}
+.help-section-title{font:700 27px/1.2 Georgia,serif;color:#4b222c;margin:32px 0 14px}
+.help-note{border-left:4px solid #b79a63;background:#fbf6ec;padding:16px 18px;border-radius:0 12px 12px 0;color:#62565a;line-height:1.7}
+.help-faq details{border:1px solid #e8e1d6;border-radius:14px;padding:15px 18px;background:#fff;margin:10px 0}
+.help-faq summary{font-weight:700;color:#4b222c;cursor:pointer}
+.help-faq p{color:#6e6668;line-height:1.7;margin-bottom:0}
+@media(max-width:700px){.help-grid{grid-template-columns:1fr}.help-button__label{display:none}.help-fab{right:14px;bottom:16px;width:50px;height:50px}}
+@media print{.site-header,.site-footer,.help-fab,.help-actions{display:none!important}.help-page{max-width:none;padding:0}.help-card{break-inside:avoid;box-shadow:none}}
