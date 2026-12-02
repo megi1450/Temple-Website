@@ -72,7 +72,7 @@
       snapshot.forEach((documentSnapshot) => {
         const data = documentSnapshot.data();
         const date = parseSevaDate(data.date);
-        if (String(data.event || '').trim().toUpperCase() === 'NIRANTARA ABHISHEKA' && date && date.getMonth() === 11 && String(data.name || '').trim()) {
+        if (String(data.event || '').trim().toUpperCase() === 'NIRANTARA ABHISHEKA' && date && String(data.name || '').trim()) {
           records.push({ name: String(data.name).trim(), date });
         }
       });
@@ -81,13 +81,14 @@
         listNode.textContent = 'No December Nirantara Abhisheka registrations found.';
         return;
       }
-      renderRows(records);
+      const decemberRecords = records.filter((record) => record.date.getMonth() === 11);
+      renderRows(decemberRecords);
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const upcoming = records.filter((record) => record.date >= today);
       if (upcoming.length) renderUpcomingDates(upcoming);
-      else if (heroDatesNode) heroDatesNode.textContent = 'No upcoming December seva dates.';
+      else if (heroDatesNode) heroDatesNode.textContent = 'No upcoming Nirantara Abhisheka dates are currently recorded.';
       banner.classList.add('is-visible');
-      window.addEventListener('templelanguagechange', () => { renderRows(records); renderUpcomingDates(upcoming); });
+      window.addEventListener('templelanguagechange', () => { renderRows(decemberRecords); renderUpcomingDates(upcoming); });
     } catch (error) {
       console.error('Unable to load Nirantara Abhisheka registrations:', error);
       listNode.textContent = 'December registration details are temporarily unavailable.';
