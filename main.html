@@ -35,6 +35,10 @@ html[lang="kn"] .temple-hundi-label .hundi-kn{display:inline}
 .nirantara-announcement__action:hover{transform:translateY(-2px);background:#fff0d3}
 .nirantara-announcement__action[aria-disabled="true"]{opacity:.75;pointer-events:none}
 @media(max-width:640px){.nirantara-announcement{margin:15px auto 4px;padding:0 15px}.nirantara-announcement__panel{align-items:stretch;flex-direction:column;gap:13px;padding:17px 16px;border-radius:15px}.nirantara-announcement__title{font-size:22px}.nirantara-announcement__meta{font-size:12px;gap:6px 14px}.nirantara-announcement__action{align-self:flex-start;min-height:40px;padding:0 16px;font-size:12px}}
+
+.nirantara-announcement__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px 14px;width:100%;margin-top:10px}
+.nirantara-announcement__registration{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border:1px solid rgba(245,217,156,.3);border-radius:9px;background:rgba(255,255,255,.07);font-size:13px;color:#fff1dc}
+.nirantara-announcement__registration strong{font-size:14px;color:#f5d99c}
 </style>
 </head>
 <body>
@@ -68,12 +72,11 @@ html[lang="kn"] .temple-hundi-label .hundi-kn{display:inline}
 <section class="nirantara-announcement" id="nirantaraAnnouncement" aria-labelledby="nirantaraAnnouncementTitle" aria-live="polite">
   <div class="nirantara-announcement__panel">
     <div class="nirantara-announcement__copy">
-      <span class="nirantara-announcement__eyebrow" data-en="Temple announcement" data-kn="ದೇವಾಲಯದ ಪ್ರಕಟಣೆ">Temple announcement</span>
-      <h2 class="nirantara-announcement__title" id="nirantaraAnnouncementTitle" data-en="Nirantara Abhisheka" data-kn="ನಿರಂತರ ಅಭಿಷೇಕ">Nirantara Abhisheka</h2>
-      <span class="nirantara-announcement__subtitle" data-en="Monthly Seva · ನಿರಂತರ ಅಭಿಷೇಕ" data-kn="ಮಾಸಿಕ ಸೇವೆ · Nirantara Abhisheka">Monthly Seva · ನಿರಂತರ ಅಭಿಷೇಕ</span>
-      <div class="nirantara-announcement__meta"><span><strong data-en="Next Puja:" data-kn="ಮುಂದಿನ ಪೂಜೆ:">Next Puja:</strong> <time id="nirantaraPujaDate"></time></span><span><strong data-en="Contribution:" data-kn="ಸೇವಾ ಕಾಣಿಕೆ:">Contribution:</strong> <span id="nirantaraAmount">₹1,501</span></span></div>
+      <span class="nirantara-announcement__eyebrow" data-en="Temple announcement · December" data-kn="ದೇವಾಲಯದ ಪ್ರಕಟಣೆ · ಡಿಸೆಂಬರ್">Temple announcement · December</span>
+      <h2 class="nirantara-announcement__title" id="nirantaraAnnouncementTitle" data-en="Nirantara Abhisheka Registrations" data-kn="ನಿರಂತರ ಅಭಿಷೇಕ ನೋಂದಣಿಗಳು">Nirantara Abhisheka Registrations</h2>
+      <span class="nirantara-announcement__subtitle" data-en="Existing registered devotees and their seva dates" data-kn="ಈಗಾಗಲೇ ನೋಂದಾಯಿಸಿದ ಭಕ್ತರು ಮತ್ತು ಅವರ ಸೇವಾ ದಿನಾಂಕಗಳು">Existing registered devotees and their seva dates</span>
+      <div class="nirantara-announcement__meta" id="nirantaraRegistrationList" aria-live="polite"><span>Loading December registrations…</span></div>
     </div>
-    <a class="nirantara-announcement__action" id="nirantaraRegisterLink" href="events.html#nirantara-abhisheka" data-en="Register Now →" data-kn="ನೋಂದಾಯಿಸಿ →">Register Now →</a>
   </div>
 </section>
 <section class="home-section" aria-labelledby="quick-title"><div class="section-heading"><div><span class="section-kicker">Temple services</span><h2 id="quick-title">Everything you need, in one place</h2></div><p>Access the temple’s most-used services and information through a clear, simple experience.</p></div>
