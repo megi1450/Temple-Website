@@ -1,8 +1,6 @@
 (function () {
-  const banner = document.getElementById('nirantaraAnnouncement');
-  const listNode = document.getElementById('nirantaraRegistrationList');
   const heroDatesNode = document.getElementById('nirantaraUpcomingDates');
-  if (!banner || !listNode) return;
+  if (!heroDatesNode) return;
 
   const firebaseConfig = {
     apiKey: 'AIzaSyBKtqm0KzMmX4cCqT3PhGI2aFcF3LSXnEk',
@@ -20,7 +18,22 @@
     else if (value instanceof Date) date = value;
     else if (typeof value === 'string' || typeof value === 'number') date = new Date(value);
     if (!(date instanceof Date) || Number.isNaN(date.getTime())) return null;
-    return new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12);
+    return date;
+  }
+
+  function nextAnnualOccurrence(sourceDate, today) {
+    const month = sourceDate.getMonth();
+    const day = sourceDate.getDate();
+    let year = today.getFullYear();
+    let candidate = new Date(year, month, day, 12);
+    // Avoid rolling invalid month-end dates into the following month.
+    if (candidate.getMonth() !== month) candidate = new Date(year, month + 1, 0, 12);
+    if (candidate < today) {
+      year += 1;
+      candidate = new Date(year, month, day, 12);
+      if (candidate.getMonth() !== month) candidate = new Date(year, month + 1, 0, 12);
+    }
+    return candidate;
   }
 
   function formatSevaDate(date) {
@@ -29,38 +42,17 @@
     }).format(date);
   }
 
-  function renderUpcomingDates(rows) {
-    if (!heroDatesNode) return;
+  function renderNextDate(date) {
     heroDatesNode.replaceChildren();
     const label = document.createElement('span');
     label.className = 'hero-footnote__label';
-    label.textContent = document.documentElement.lang === 'kn' ? 'ಮುಂಬರುವ ನಿರಂತರ ಅಭಿಷೇಕ' : 'Upcoming Nirantara Abhisheka';
-    heroDatesNode.appendChild(label);
-    const uniqueDates = [...new Map(rows.map((record) => [record.date.getFullYear() + '-' + (record.date.getMonth()+1) + '-' + record.date.getDate(), record.date])).values()];
-    uniqueDates.forEach((date) => {
-      const item = document.createElement('span');
-      const strong = document.createElement('strong');
-      strong.textContent = formatSevaDate(date);
-      item.appendChild(strong);
-      heroDatesNode.appendChild(item);
-    });
+    label.textContent = document.documentElement.lang === 'kn' ? 'ಮುಂದಿನ ನಿರಂತರ ಅಭಿಷೇಕ' : 'Next Nirantara Abhisheka';
+    const value = document.createElement('strong');
+    value.textContent = formatSevaDate(date);
+    heroDatesNode.append(label, value);
   }
 
-  function renderRows(rows) {
-    listNode.replaceChildren();
-    rows.forEach((record) => {
-      const item = document.createElement('span');
-      item.className = 'nirantara-announcement__registration';
-      const name = document.createElement('strong');
-      name.textContent = record.name;
-      const date = document.createElement('span');
-      date.textContent = formatSevaDate(record.date);
-      item.append(name, date);
-      listNode.appendChild(item);
-    });
-  }
-
-  async function loadDecemberRegistrations() {
+  async function loadNextNirantaraDate() {
     try {
       const [{ initializeApp, getApps }, { getFirestore, collection, getDocs }] = await Promise.all([
         import('https://www.gstatic.com/firebasejs/9.12.0/firebase-app.js'),
@@ -69,30 +61,26 @@
       const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
       const db = getFirestore(app);
       const snapshot = await getDocs(collection(db, 'submissions'));
-      const records = [];
+      const sourceDates = [];
       snapshot.forEach((documentSnapshot) => {
         const data = documentSnapshot.data();
-        const date = parseSevaDate(data.date);
-        if (String(data.event || '').trim().toUpperCase() === 'NIRANTARA ABHISHEKA' && date && String(data.name || '').trim()) {
-          records.push({ name: String(data.name).trim(), date });
-        }
+        const sourceDate = parseSevaDate(data.date);
+        if (String(data.event || '').trim().toUpperCase() === 'NIRANTARA ABHISHEKA' && sourceDate) sourceDates.push(sourceDate);
       });
-      records.sort((a, b) => a.date - b.date || a.name.localeCompare(b.name));
-      const decemberRecords = records.filter((record) => record.date.getMonth() === 11);
-      if (decemberRecords.length) renderRows(decemberRecords);
-      else listNode.textContent = 'No December Nirantara Abhisheka registrations found.';
-      const today = new Date(); today.setHours(0, 0, 0, 0);
-      const upcoming = records.filter((record) => record.date >= today);
-      if (upcoming.length) renderUpcomingDates(upcoming);
-      else if (heroDatesNode) heroDatesNode.textContent = records.length ? 'No upcoming Nirantara Abhisheka dates are currently recorded.' : 'No Nirantara Abhisheka dates are available yet.';
-      banner.classList.add('is-visible');
-      window.addEventListener('templelanguagechange', () => { if (decemberRecords.length) renderRows(decemberRecords); renderUpcomingDates(upcoming); });
+      if (!sourceDates.length) {
+        heroDatesNode.textContent = 'No Nirantara Abhisheka dates are available yet.';
+        return;
+      }
+      const today = new Date();
+      const todayLocal = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 0);
+      const upcoming = sourceDates.map((date) => nextAnnualOccurrence(date, todayLocal)).sort((a, b) => a - b);
+      renderNextDate(upcoming[0]);
+      window.addEventListener('templelanguagechange', () => renderNextDate(upcoming[0]));
     } catch (error) {
-      console.error('Unable to load Nirantara Abhisheka registrations:', error);
-      listNode.textContent = 'Registration details are temporarily unavailable.';
-      if (heroDatesNode) heroDatesNode.textContent = 'Nirantara dates could not be loaded. Please try again shortly.';
+      console.error('Unable to load next Nirantara Abhisheka date:', error);
+      heroDatesNode.textContent = 'Nirantara date is temporarily unavailable.';
     }
   }
 
-  loadDecemberRegistrations();
+  loadNextNirantaraDate();
 })();
