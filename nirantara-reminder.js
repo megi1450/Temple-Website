@@ -1,41 +1,76 @@
 (function () {
   const banner = document.getElementById('nirantaraAnnouncement');
-  if (!banner) return;
-  const dateNode = document.getElementById('nirantaraPujaDate');
-  const amountNode = document.getElementById('nirantaraAmount');
-  const registerLink = document.getElementById('nirantaraRegisterLink');
-  const configUrl = 'nirantara-reminder.json';
+  const listNode = document.getElementById('nirantaraRegistrationList');
+  if (!banner || !listNode) return;
 
-  function todayInIndia() {
-    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
-    const values = {}; parts.forEach(part => { values[part.type] = part.value; });
-    return `${values.year}-${values.month}-${values.day}`;
+  const firebaseConfig = {
+    apiKey: 'AIzaSyBKtqm0KzMmX4cCqT3PhGI2aFcF3LSXnEk',
+    authDomain: 'ao-temple.firebaseapp.com',
+    projectId: 'ao-temple',
+    storageBucket: 'ao-temple.appspot.com',
+    messagingSenderId: '426167530682',
+    appId: '1:426167530682:web:848a4cb0ceee2ce05cfe83'
+  };
+
+  function parseSevaDate(value) {
+    if (!value) return null;
+    const match = String(value).match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (!match) return null;
+    const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
+    const date = new Date(year, month - 1, day, 12);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? date : null;
   }
-  function displayDate(value) {
-    const parts = value.split('-').map(Number);
-    if (parts.length !== 3 || !parts.every(Number.isFinite)) return '';
-    return new Intl.DateTimeFormat(document.documentElement.lang === 'kn' ? 'kn-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(parts[0], parts[1] - 1, parts[2], 12));
+
+  function formatSevaDate(date) {
+    return new Intl.DateTimeFormat(document.documentElement.lang === 'kn' ? 'kn-IN' : 'en-IN', {
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata'
+    }).format(date);
   }
-  function updateDateLanguage() {
-    const raw = banner.dataset.eventDate;
-    if (raw) dateNode.textContent = displayDate(raw);
+
+  function renderRows(rows) {
+    listNode.replaceChildren();
+    rows.forEach((record) => {
+      const item = document.createElement('span');
+      item.className = 'nirantara-announcement__registration';
+      const name = document.createElement('strong');
+      name.textContent = record.name;
+      const date = document.createElement('span');
+      date.textContent = formatSevaDate(record.date);
+      item.append(name, date);
+      listNode.appendChild(item);
+    });
   }
-  fetch(configUrl, { cache: 'no-store' })
-    .then(response => { if (!response.ok) throw new Error('Reminder configuration unavailable'); return response.json(); })
-    .then(config => {
-      const date = typeof config.date === 'string' ? config.date : '';
-      if (config.published !== true || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date < todayInIndia()) return;
-      banner.dataset.eventDate = date;
-      dateNode.textContent = displayDate(date);
-      const amount = Number(config.amount);
-      if (Number.isFinite(amount) && amount > 0) amountNode.textContent = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
-      if (config.registrationOpen === false) {
-        registerLink.textContent = document.documentElement.lang === 'kn' ? 'ನೋಂದಣಿ ಮುಚ್ಚಲಾಗಿದೆ' : 'Registration Closed';
-        registerLink.setAttribute('aria-disabled', 'true');
-        registerLink.removeAttribute('href');
+
+  async function loadDecemberRegistrations() {
+    try {
+      const [{ initializeApp, getApps }, { getFirestore, collection, getDocs }] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/9.12.0/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/9.12.0/firebase-firestore.js')
+      ]);
+      const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const snapshot = await getDocs(collection(db, 'submissions'));
+      const records = [];
+      snapshot.forEach((documentSnapshot) => {
+        const data = documentSnapshot.data();
+        const date = parseSevaDate(data.date);
+        if (String(data.event || '').trim().toUpperCase() === 'NIRANTARA ABHISHEKA' && date && date.getMonth() === 11 && String(data.name || '').trim()) {
+          records.push({ name: String(data.name).trim(), date });
+        }
+      });
+      records.sort((a, b) => a.date - b.date || a.name.localeCompare(b.name));
+      if (!records.length) {
+        listNode.textContent = 'No December Nirantara Abhisheka registrations found.';
+        return;
       }
+      renderRows(records);
       banner.classList.add('is-visible');
-      window.addEventListener('templelanguagechange', updateDateLanguage);
-    })
-    .catch(error => console.info('Nirantara reminder is not published:', error.message));
+      window.addEventListener('templelanguagechange', () => renderRows(records));
+    } catch (error) {
+      console.error('Unable to load Nirantara Abhisheka registrations:', error);
+      listNode.textContent = 'December registration details are temporarily unavailable.';
+    }
+  }
+
+  loadDecemberRegistrations();
 })();
