@@ -1,6 +1,7 @@
 (function () {
   const banner = document.getElementById('nirantaraAnnouncement');
   const listNode = document.getElementById('nirantaraRegistrationList');
+  const heroDatesNode = document.getElementById('nirantaraUpcomingDates');
   if (!banner || !listNode) return;
 
   const firebaseConfig = {
@@ -25,6 +26,23 @@
     return new Intl.DateTimeFormat(document.documentElement.lang === 'kn' ? 'kn-IN' : 'en-IN', {
       day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata'
     }).format(date);
+  }
+
+  function renderUpcomingDates(rows) {
+    if (!heroDatesNode) return;
+    heroDatesNode.replaceChildren();
+    const label = document.createElement('span');
+    label.className = 'hero-footnote__label';
+    label.textContent = document.documentElement.lang === 'kn' ? 'ಮುಂಬರುವ ನಿರಂತರ ಅಭಿಷೇಕ' : 'Upcoming Nirantara Abhisheka';
+    heroDatesNode.appendChild(label);
+    const uniqueDates = [...new Map(rows.map((record) => [record.date.getFullYear() + '-' + (record.date.getMonth()+1) + '-' + record.date.getDate(), record.date])).values()];
+    uniqueDates.forEach((date) => {
+      const item = document.createElement('span');
+      const strong = document.createElement('strong');
+      strong.textContent = formatSevaDate(date);
+      item.appendChild(strong);
+      heroDatesNode.appendChild(item);
+    });
   }
 
   function renderRows(rows) {
@@ -64,8 +82,12 @@
         return;
       }
       renderRows(records);
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const upcoming = records.filter((record) => record.date >= today);
+      if (upcoming.length) renderUpcomingDates(upcoming);
+      else if (heroDatesNode) heroDatesNode.textContent = 'No upcoming December seva dates.';
       banner.classList.add('is-visible');
-      window.addEventListener('templelanguagechange', () => renderRows(records));
+      window.addEventListener('templelanguagechange', () => { renderRows(records); renderUpcomingDates(upcoming); });
     } catch (error) {
       console.error('Unable to load Nirantara Abhisheka registrations:', error);
       listNode.textContent = 'December registration details are temporarily unavailable.';
