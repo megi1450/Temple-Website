@@ -105,5 +105,16 @@ html[lang="kn"] .temple-hundi-label .hundi-kn{display:inline}
 
 <script src="nirantara-reminder.js?v=20261202-8" defer></script>
 <script src="site-shell.js"></script>
+
+<style id="interactive-temple-bell-styles">
+#templeBellButton{position:fixed;right:104px;bottom:28px;z-index:9998;width:62px;height:62px;border:1.5px solid #e6c77a;border-radius:50%;background:linear-gradient(145deg,#713640,#4b2029);color:#f8e7b6;display:grid;place-items:center;box-shadow:0 8px 24px #24101455;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#templeBellButton svg{width:31px;height:31px;overflow:visible}#templeBellButton .bell-body{transform-origin:50% 8%;}#templeBellButton.is-ringing .bell-body{animation:templeBellSwing .72s ease-in-out}#templeBellButton:focus-visible{outline:3px solid #f4d68b;outline-offset:4px}#templeBellHint{position:fixed;right:174px;bottom:45px;z-index:9997;background:#fff8e9;color:#552630;border:1px solid #dfc17a;border-radius:999px;padding:9px 13px;font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 4px 16px #24101422;pointer-events:none}@keyframes templeBellSwing{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}30%{transform:rotate(-15deg)}45%{transform:rotate(11deg)}60%{transform:rotate(-8deg)}75%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}@media(max-width:640px){#templeBellButton{right:94px;bottom:24px;width:56px;height:56px}#templeBellHint{right:158px;bottom:40px;font-size:11px;padding:8px 10px}}@media(prefers-reduced-motion:reduce){#templeBellButton.is-ringing .bell-body{animation:none}}
+</style>
+<button id="templeBellButton" type="button" aria-label="Ring the temple bell" title="Ring the temple bell">
+<svg viewBox="0 0 48 48" aria-hidden="true"><g class="bell-body" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9a5 5 0 0 1 10 0"/><path d="M15 16c0-5 4-8 9-8s9 3 9 8v5c0 5 3 8 5 11H10c2-3 5-6 5-11z" fill="#d9b66b"/><path d="M8 33h32"/><path d="M20 37a4 4 0 0 0 8 0"/><circle cx="24" cy="33" r="2.2" fill="#713640"/></g></svg></button>
+<span id="templeBellHint" aria-hidden="true">Ring the temple bell</span>
+<script>
+(()=>{const bell=document.getElementById('templeBellButton');if(!bell||bell.dataset.ready)return;bell.dataset.ready='1';let audioContext;bell.addEventListener('click',()=>{bell.classList.remove('is-ringing');void bell.offsetWidth;bell.classList.add('is-ringing');if(navigator.vibrate)navigator.vibrate([35,25,55]);try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioContext)audioContext=new AC();if(audioContext.state==='suspended')audioContext.resume();const t=audioContext.currentTime;[[660,0.18,0],[990,0.10,0.012],[1320,0.065,0.025],[1760,0.035,0.04],[1980,0.022,0.055]].forEach(([f,g,delay])=>{const o=audioContext.createOscillator(),gain=audioContext.createGain();o.type='sine';o.frequency.setValueAtTime(f,t+delay);gain.gain.setValueAtTime(0.0001,t+delay);gain.gain.exponentialRampToValueAtTime(g,t+delay+0.012);gain.gain.exponentialRampToValueAtTime(0.0001,t+delay+2.6);o.connect(gain);gain.connect(audioContext.destination);o.start(t+delay);o.stop(t+delay+2.65)});}catch(e){console.warn('Temple bell audio unavailable',e)}});bell.addEventListener('animationend',()=>bell.classList.remove('is-ringing'));})();
+</script>
+
 </body>
 </html>
