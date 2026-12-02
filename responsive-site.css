@@ -1,0 +1,69 @@
+/* Site-wide responsive layer — shared by every Temple Website route */
+:root{--site-gutter:clamp(16px,3.2vw,36px);--site-content-max:1240px}
+html{width:100%;max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:88px}
+body{width:100%;max-width:100%;min-width:320px;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+img,picture,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+svg{max-width:100%}
+button,input,select,textarea{font:inherit;max-width:100%}
+button,a,[role=button],input[type=button],input[type=submit]{-webkit-tap-highlight-color:transparent}
+:where(main,section,article,aside,header,footer,nav,form,fieldset,div){min-width:0}
+:where(h1,h2,h3,h4,p,li,a,label,button,td,th){overflow-wrap:anywhere}
+:where(.container,.site-content,.home-section,.donation-wrap,.donation-home,.list-wrap,.help-page,.events-page,.profile-page,.registration-page){width:min(calc(100% - 2*var(--site-gutter)),var(--site-content-max));margin-inline:auto}
+:where(.quick-card,.puja-card,.help-card,.donation-card,.profile-card,.card,.video-card,.gallery-card,.gallery-cardB){min-width:0;max-width:100%}
+:where(.quick-grid,.puja-grid,.help-grid,.donation-grid,.gallery-grid,.profile-details,.quick-links,.dashboard-grid,.stats-grid,.admin-grid)>*{min-width:0}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),select,textarea){min-width:0;max-width:100%}
+:where(button,.btn-primary,.btn-outline,.auth-submit,.resident-button,.seva-register-button,.donation-action,.help-action){min-height:42px;max-width:100%;white-space:normal}
+:where(.table-wrap,.table-responsive,.donation-table-wrap,.events-table,.receipt-table-wrap){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{max-width:100%;border-collapse:collapse}
+pre,code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+iframe{border:0}
+@media(max-width:1100px){
+ :root{--site-gutter:24px}
+ .container,.site-content,.home-section,.donation-wrap,.donation-home,.list-wrap,.help-page,.events-page,.profile-page,.registration-page{max-width:100%}
+ .home-hero__content{max-width:min(100%,720px)}
+}
+@media(max-width:760px){
+ :root{--site-gutter:18px}
+ html{scroll-padding-top:72px}
+ body{font-size:16px}
+ :where(.container,.site-content,.home-section,.donation-wrap,.donation-home,.list-wrap,.help-page,.events-page,.profile-page,.registration-page){width:calc(100% - 36px);max-width:none}
+ :where(.quick-grid,.puja-grid,.help-grid,.donation-grid,.profile-details,.dashboard-grid,.stats-grid,.admin-grid){grid-template-columns:minmax(0,1fr)!important}
+ :where(.home-hero__content,.home-about__inner,.resident-cta__inner,.donation-top,.donation-actions,.help-actions){min-width:0;max-width:100%}
+ :where(.home-hero h1,.home-hero__title,h1){font-size:clamp(1.85rem,7vw,2.7rem);line-height:1.12}
+ :where(h2){font-size:clamp(1.35rem,5vw,2rem);line-height:1.2}
+ :where(.hero-actions,.donation-actions,.help-actions,.profile-actions){flex-wrap:wrap;gap:12px}
+ :where(.hero-actions a,.hero-actions button,.donation-actions a,.donation-actions button,.help-actions a,.help-actions button){max-width:100%}
+ :where(.donation-field,.auth-field,.form-group,.field){min-width:0;width:100%}
+ :where(.donation-field input,.donation-field select,.donation-field textarea,.auth-field input,.form-group input,.form-group select,.form-group textarea,.field input,.field select,.field textarea){width:100%;min-height:44px}
+ :where(.main-header,.site-header){max-width:100%;min-width:0}
+ :where(.nav-links){max-width:calc(100vw - 24px)}
+ :where(.donation-table,.events-table table,table){font-size:14px}
+ :where(.donation-table,.events-table table,table){min-width:560px}
+ :where(.donation-table-wrap,.events-table,.table-responsive){overflow-x:auto}
+ :where(.donation-card,.profile-card,.help-card,.quick-card,.puja-card){padding:clamp(14px,4vw,22px)}
+ :where(.auth-page,.auth-panel,.auth-visual){min-width:0;max-width:100%;width:100%}
+ :where(.auth-page){min-height:100svh;padding:18px 12px}
+ :where(.auth-page .container,.auth-card,.auth-form){width:100%;max-width:100%}
+ :where(.profile-actions a,.profile-actions button){width:100%}
+ :where(.main-footer,.footer){padding-inline:18px}
+}
+@media(max-width:480px){
+ :root{--site-gutter:14px}
+ :where(.container,.site-content,.home-section,.donation-wrap,.donation-home,.list-wrap,.help-page,.events-page,.profile-page,.registration-page){width:calc(100% - 28px)}
+ :where(button,.btn-primary,.btn-outline,.auth-submit,.resident-button,.seva-register-button,.donation-action,.help-action){min-height:44px}
+ :where(.hero-actions a,.hero-actions button,.donation-actions a,.donation-actions button){width:100%;justify-content:center}
+ :where(.home-hero__content p,.donation-subtitle,.help-hero p){font-size:15px;line-height:1.6}
+ :where(.donation-card,.profile-card,.auth-panel){border-radius:16px}
+ :where(.mobile-occasion-selector,.toggle-buttons){max-width:100%;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+ :where(.occasion-button){flex:0 0 auto}
+ :where(.count,.state){overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+ :where(.container,.site-content,.home-section,.donation-wrap,.donation-home,.list-wrap,.help-page,.events-page,.profile-page,.registration-page){width:calc(100% - 22px)}
+ :where(.hlogo){max-width:68vw}
+ :where(.nav-links a,.nav-links button){font-size:14px}
+}
+@media(hover:none){:where(a,button,[role=button]){touch-action:manipulation}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
