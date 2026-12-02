@@ -1,6 +1,6 @@
 (function () {
   const hero=document.getElementById('nirantaraUpcomingDates'); if(!hero)return;
-  const preview=document.getElementById('nirantaraHomePreview');
+  const preview=document.getElementById('nirantaraHomePreview')||hero.querySelector('span:not(.hero-footnote__label)');
   const firebaseConfig={apiKey:'AIzaSyBKtqm0KzMmX4cCqT3PhGI2aFcF3LSXnEk',authDomain:'ao-temple.firebaseapp.com',projectId:'ao-temple',storageBucket:'ao-temple.appspot.com',messagingSenderId:'426167530682',appId:'1:426167530682:web:848a4cb0ceee2ce05cfe83'};
   function parseDate(v){if(!v)return null;if(v&&typeof v.toDate==='function')v=v.toDate();if(v instanceof Date)return Number.isNaN(v.getTime())?null:v;if(typeof v==='string'){const m=v.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)return new Date(+m[1],+m[2]-1,+m[3],12)}const d=new Date(v);return Number.isNaN(d.getTime())?null:d;}
   function nextAnnual(d,today){let y=today.getFullYear(),m=d.getMonth(),day=d.getDate(),c=new Date(y,m,day,12);if(c.getMonth()!==m)c=new Date(y,m+1,0,12);if(c<today){y++;c=new Date(y,m,day,12);if(c.getMonth()!==m)c=new Date(y,m+1,0,12)}return c;}
