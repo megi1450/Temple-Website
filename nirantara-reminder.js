@@ -15,11 +15,12 @@
 
   function parseSevaDate(value) {
     if (!value) return null;
-    const match = String(value).match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-    if (!match) return null;
-    const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
-    const date = new Date(year, month - 1, day, 12);
-    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? date : null;
+    let date = null;
+    if (value && typeof value.toDate === 'function') date = value.toDate();
+    else if (value instanceof Date) date = value;
+    else if (typeof value === 'string' || typeof value === 'number') date = new Date(value);
+    if (!(date instanceof Date) || Number.isNaN(date.getTime())) return null;
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12);
   }
 
   function formatSevaDate(date) {
@@ -77,21 +78,19 @@
         }
       });
       records.sort((a, b) => a.date - b.date || a.name.localeCompare(b.name));
-      if (!records.length) {
-        listNode.textContent = 'No December Nirantara Abhisheka registrations found.';
-        return;
-      }
       const decemberRecords = records.filter((record) => record.date.getMonth() === 11);
-      renderRows(decemberRecords);
+      if (decemberRecords.length) renderRows(decemberRecords);
+      else listNode.textContent = 'No December Nirantara Abhisheka registrations found.';
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const upcoming = records.filter((record) => record.date >= today);
       if (upcoming.length) renderUpcomingDates(upcoming);
-      else if (heroDatesNode) heroDatesNode.textContent = 'No upcoming Nirantara Abhisheka dates are currently recorded.';
+      else if (heroDatesNode) heroDatesNode.textContent = records.length ? 'No upcoming Nirantara Abhisheka dates are currently recorded.' : 'No Nirantara Abhisheka dates are available yet.';
       banner.classList.add('is-visible');
-      window.addEventListener('templelanguagechange', () => { renderRows(decemberRecords); renderUpcomingDates(upcoming); });
+      window.addEventListener('templelanguagechange', () => { if (decemberRecords.length) renderRows(decemberRecords); renderUpcomingDates(upcoming); });
     } catch (error) {
       console.error('Unable to load Nirantara Abhisheka registrations:', error);
-      listNode.textContent = 'December registration details are temporarily unavailable.';
+      listNode.textContent = 'Registration details are temporarily unavailable.';
+      if (heroDatesNode) heroDatesNode.textContent = 'Nirantara dates could not be loaded. Please try again shortly.';
     }
   }
 
