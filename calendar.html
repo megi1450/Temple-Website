@@ -20,7 +20,7 @@ const seva=nirantaraSnap.docs.map(doc=>{
 const data=doc.data();
 const rawDate=data.date;
 const sevaDate=typeof rawDate==='string'?rawDate.slice(0,10):(rawDate&&typeof rawDate.toDate==='function'?dateKey(rawDate.toDate()):'');
-if(!sevaDate||!/^\\d{4}-\\d{2}-\\d{2}$/.test(sevaDate))return null;
+if(!sevaDate||sevaDate.length!==10||sevaDate[4]!=='-'||sevaDate[7]!=='-')return null;
 const devotee=String(data.name||'Devotee').trim();
 return {id:'nirantara-'+doc.id,date:sevaDate,title:'Nirantara Abhisheka Seva – '+devotee,titleKn:'ನಿರಂತರ ಅಭಿಷೇಕ ಸೇವೆ – '+devotee,description:'Registered Nirantara Abhisheka seva',descriptionKn:'ನೋಂದಾಯಿತ ನಿರಂತರ ಅಭಿಷೇಕ ಸೇವೆ',category:'Nirantara Seva',time:data.time||'',location:'Shri Varasiddhi Vinayaka Temple'};
 }).filter(Boolean);
