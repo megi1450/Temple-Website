@@ -18,16 +18,20 @@ const seva=snapshot.docs.map(doc=>{
 const data=doc.data();
 if(String(data.event||'').trim().toUpperCase()!=='NIRANTARA ABHISHEKA')return null;
 const rawDate=data.date;
-let sevaDate='';
+let originalDate=null;
 if(typeof rawDate==='string'){
-const match=rawDate.trim().match(/^(\d{4}-\d{2}-\d{2})/);
-sevaDate=match?match[1]:'';
+const match=rawDate.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+if(match)originalDate=new Date(Number(match[1]),Number(match[2])-1,Number(match[3]),12);
 }else if(rawDate&&typeof rawDate.toDate==='function'){
-sevaDate=dateKey(rawDate.toDate());
+originalDate=rawDate.toDate();
 }else if(rawDate instanceof Date&&!Number.isNaN(rawDate.getTime())){
-sevaDate=dateKey(rawDate);
+originalDate=rawDate;
 }
-if(!sevaDate)return null;
+if(!originalDate||Number.isNaN(originalDate.getTime()))return null;
+// Nirantara seva is annual: retain the registered month/day and map it to the year being viewed.
+const occurrence=new Date(view.getFullYear(),originalDate.getMonth(),originalDate.getDate(),12);
+if(occurrence.getMonth()!==originalDate.getMonth())occurrence.setDate(0);
+const sevaDate=dateKey(occurrence);
 const devotee=String(data.name||'Devotee').trim()||'Devotee';
 return {id:'nirantara-'+doc.id,date:sevaDate,title:'Nirantara Abhisheka Seva – '+devotee,titleKn:'ನಿರಂತರ ಅಭಿಷೇಕ ಸೇವೆ – '+devotee,description:'Registered Nirantara Abhisheka seva',descriptionKn:'ನೋಂದಾಯಿತ ನಿರಂತರ ಅಭಿಷೇಕ ಸೇವೆ',category:'Nirantara Seva',time:data.time||'',location:'Shri Varasiddhi Vinayaka Temple'};
 }).filter(Boolean);
