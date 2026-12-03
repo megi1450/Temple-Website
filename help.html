@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#632b35"><meta name="description" content="Resident help and step-by-step guidance for Shri Varasiddhi Vinayaka Temple at Arvind Oasis."><title>Resident Help Centre | Shri Varasiddhi Vinayaka Temple</title><link rel="icon" href="assets/logos/logo.png"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="redesign.css"><link rel="stylesheet" href="help-centre.css"><link rel="stylesheet" href="responsive-site.css?v=20261202-1">
 </head>
 <body><main class="help-page">
-<section class="help-hero"><span class="help-kicker">Shri Varasiddhi Vinayaka Temple · Arvind Oasis</span><h1>Resident Help Centre</h1><p>Find simple instructions for navigating the temple website, accessing resident services, registering for Pujas &amp; Sevas, making donations and checking your records.</p><div class="help-actions"><a class="help-action help-action--primary" href="main.html">⌂ Go to Home</a><button class="help-action" type="button" onclick="window.print()">Print / Save this guide</button></div></section>
+<section class="help-hero"><span class="help-kicker">Shri Varasiddhi Vinayaka Temple · Arvind Oasis</span><h1>Resident Help Centre</h1><p>Find simple instructions for navigating the temple website, accessing resident services, registering for Pujas &amp; Sevas, making donations and checking your records.</p><div class="help-actions"><a class="help-action help-action--primary" href="main.html">⌂ Go to Home</a><button class="help-action help-action--download" id="downloadHelpPdf" type="button">↓ Download PDF</button><button class="help-action" type="button" onclick="window.print()">Print / Save</button></div></section>
 <h2 class="help-section-title">Quick help</h2><div class="help-grid">
 <article class="help-card"><h2>Website navigation</h2><p>Use the menu icon (☰) in the website header to open the navigation. Select the section you want to visit. The person icon opens Resident Access or your profile. The Help (?) icon is available from the website pages for quick access to this guide.</p></article>
 <article class="help-card"><h2>Upcoming Nirantara Abhisheka Sevas</h2><ul><li>On the Home page, look for the “Upcoming Nirantara Abhisheka Sevas” section.</li><li>It displays the next upcoming seva date and the registered devotee name or names.</li><li>Use “View upcoming seva list” to open the full upcoming seva list.</li><li>The information is read from existing Nirantara Abhisheka registrations; a separate calendar entry is not required.</li></ul></article>
@@ -28,4 +28,29 @@
 <details><summary>How do I return to the Home page?</summary><p>Use the temple logo or the “Go to Home” link on this page.</p></details>
 </div>
 <div class="help-actions"><a class="help-action help-action--primary" href="main.html">Return to Temple Website</a><a class="help-action" href="committee.html">Contact Temple Committee</a></div>
-</main><script src="site-shell.js"></script></body></html>
+</main>
+<script src="site-shell.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const button=document.getElementById('downloadHelpPdf');
+ if(!button)return;
+ button.addEventListener('click',async()=>{
+  if(typeof html2pdf==='undefined'){
+   alert('PDF download could not load. Please check your internet connection and try again, or use Print / Save.');return;
+  }
+  const page=document.querySelector('.help-page');
+  const original=button.textContent;
+  const details=[...page.querySelectorAll('details')];
+  const states=details.map(item=>item.open);
+  button.disabled=true;button.textContent='Preparing PDF…';
+  details.forEach(item=>item.open=true);
+  try{
+   const options={margin:[12,12,14,12],filename:'Shri-Varasiddhi-Vinayaka-Temple-Resident-Help-Guide.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,useCORS:true,backgroundColor:'#fffdf8',scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.help-card','.help-note','.help-faq details']}};
+   await html2pdf().set(options).from(page).toPdf().get('pdf').then(pdf=>{const pages=pdf.internal.getNumberOfPages();for(let i=1;i<=pages;i++){pdf.setPage(i);pdf.setFontSize(8);pdf.setTextColor(130,112,105);pdf.text('Shri Varasiddhi Vinayaka Temple · Arvind Oasis',12,289);pdf.text(i+' / '+pages,198,289,{align:'right'});}}).save();
+  }catch(error){console.error('Help PDF export failed:',error);alert('Unable to create the PDF right now. Please try again or use Print / Save.');}
+  finally{details.forEach((item,index)=>item.open=states[index]);button.disabled=false;button.textContent=original;}
+ });
+});
+</script>
+</body></html>
