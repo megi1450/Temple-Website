@@ -26,3 +26,7 @@
 .help-faq p{color:#6e6668;line-height:1.7;margin-bottom:0}
 @media(max-width:700px){.help-grid{grid-template-columns:1fr}.help-button__label{display:none}.help-fab{right:14px;bottom:16px;width:50px;height:50px}}
 @media print{.site-header,.site-footer,.help-fab,.help-actions{display:none!important}.help-page{max-width:none;padding:0}.help-card{break-inside:avoid;box-shadow:none}}
+
+.help-action--download{background:#632b35;color:#fff;border-color:#632b35;cursor:pointer}
+.help-action--download:disabled{opacity:.65;cursor:wait}
+@media(max-width:520px){.help-actions .help-action{flex:1 1 100%;min-height:48px}}
