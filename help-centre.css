@@ -30,3 +30,8 @@
 .help-action--download{background:#632b35;color:#fff;border-color:#632b35;cursor:pointer}
 .help-action--download:disabled{opacity:.65;cursor:wait}
 @media(max-width:520px){.help-actions .help-action{flex:1 1 100%;min-height:48px}}
+
+/* Compact Help Centre hero actions */
+.help-hero .help-actions{gap:10px}
+.help-hero .help-action{padding:10px 15px;font-size:14px;min-height:44px}
+@media(max-width:520px){.help-hero .help-actions{gap:9px}.help-hero .help-action{flex:0 1 auto;min-height:44px;padding:9px 13px;font-size:13px;border-radius:16px}.help-hero .help-action--primary{border-radius:999px}}
