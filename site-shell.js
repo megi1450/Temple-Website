@@ -174,7 +174,7 @@
     if(file==='events.html')document.body.classList.add('events-page');
     if(!document.querySelector('link[data-temple-ux]')){const ux=document.createElement('link');ux.rel='stylesheet';ux.href='ux-improvements.css';ux.dataset.templeUx='true';document.head.appendChild(ux);}
     if(!document.querySelector('link[data-temple-polish]')){const polish=document.createElement('link');polish.rel='stylesheet';polish.href='site-polish.css';polish.dataset.templePolish='true';document.head.appendChild(polish);}
-    if(!document.querySelector('link[data-temple-layout-fixes]')){const layoutFixes=document.createElement('link');layoutFixes.rel='stylesheet';layoutFixes.href='site-layout-fixes.css?v=20261204-floating-actions';layoutFixes.dataset.templeLayoutFixes='true';document.head.appendChild(layoutFixes);}
+    if(!document.querySelector('link[data-temple-layout-fixes]')){const layoutFixes=document.createElement('link');layoutFixes.rel='stylesheet';layoutFixes.href='site-layout-fixes.css?v=20261204-floating-actions-final';layoutFixes.dataset.templeLayoutFixes='true';document.head.appendChild(layoutFixes);}
     if(!document.querySelector('link[data-help-centre-css]')){const helpCss=document.createElement('link');helpCss.rel='stylesheet';helpCss.href='help-centre.css';helpCss.dataset.helpCentreCss='true';document.head.appendChild(helpCss);}
     if(['main.html','index.html','events.html','gallery.html','annoncements.html','committee.html','terms.html','help.html','404.html'].includes(file))document.body.dataset.area='public';
     if(residentPages.has(file))document.body.dataset.area='resident';
