@@ -162,8 +162,7 @@
       ]);
       const config=window.TEMPLE_FIREBASE_CONFIG||{apiKey:'AIzaSyBKtqm0KzMmX4cCqT3PhGI2aFcF3LSXnEk',authDomain:'ao-temple.firebaseapp.com',projectId:'ao-temple',storageBucket:'ao-temple.appspot.com',messagingSenderId:'426167530682',appId:'1:426167530682:web:848a4cb0ceee2ce05cfe83'};
       const app=getApps().length?getApp():initializeApp(config);const db=getFirestore(app);const ref=doc(db,'siteMetrics','visitorCounter');
-      await runTransaction(db,async tx=>{const snap=await tx.get(ref);if(!snap.exists())tx.set(ref,{totalViews:1,lastUpdated:serverTimestamp()});else tx.update(ref,{totalViews:(Number(snap.data().totalViews)||0)+1,lastUpdated:serverTimestamp()});});
-      const snap=await getDoc(ref);const count=Number(snap.data()?.totalViews);output.textContent=Number.isFinite(count)?count.toLocaleString('en-IN'):'—';
+      const snap=await getDoc(ref);const count=Number(snap.data()?.totalLogins||0);output.textContent=Number.isFinite(count)?count.toLocaleString('en-IN'):'—';
     }catch(error){console.error('Visitor counter unavailable:',error);output.textContent='Unavailable';}
   }
   function init(){
