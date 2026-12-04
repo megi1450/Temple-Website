@@ -176,24 +176,7 @@
     if(!document.querySelector('link[data-temple-polish]')){const polish=document.createElement('link');polish.rel='stylesheet';polish.href='site-polish.css';polish.dataset.templePolish='true';document.head.appendChild(polish);}
     if(!document.querySelector('link[data-temple-layout-fixes]')){const layoutFixes=document.createElement('link');layoutFixes.rel='stylesheet';layoutFixes.href='site-layout-fixes.css?v=20261204-home-toggle';layoutFixes.dataset.templeLayoutFixes='true';document.head.appendChild(layoutFixes);}
     if(!document.querySelector('link[data-help-centre-css]')){const helpCss=document.createElement('link');helpCss.rel='stylesheet';helpCss.href='help-centre.css';helpCss.dataset.helpCentreCss='true';document.head.appendChild(helpCss);}
-    if(['main.html','index.html','events.html','gallery.html','annoncements.html','committee.html','terms.html','help.html','404.html'].includes(file))document.body.dataset.area='public';
-    if(residentPages.has(file))document.body.dataset.area='resident';
-    if(adminPages.has(file)||file==='pass.html')document.body.dataset.area='admin';
-// Hide old navigation/footer chrome but retain legacy elements required by existing page scripts.
-    document.querySelectorAll('.hamburger2,.scrolling-container,.main-header,.main-footer,.main-footer2').forEach(el=>el.classList.add('legacy-chrome'));
-    if(file==='donation-verification.html'){const h=$('body>header');const f=$('body>footer');if(h)h.classList.add('legacy-chrome');if(f)f.classList.add('legacy-chrome');}
-    if(isHomePage)document.body.insertAdjacentHTML('afterbegin',publicHeader(true));
-    else if(adminPages.has(file))document.body.insertAdjacentHTML('afterbegin',adminHeader());
-    else if(residentPages.has(file))document.body.insertAdjacentHTML('afterbegin',residentHeader());
-    else if(authPages.has(file))document.body.insertAdjacentHTML('afterbegin',authHeader());
-    else document.body.insertAdjacentHTML('afterbegin',publicHeader(false));
-    setPageIntro();wrapContent();
-    document.querySelectorAll('.site-nav a').forEach(link=>{const target=(link.getAttribute('href')||'').split('#')[0].toLowerCase();if(target===file){link.setAttribute('aria-current','page');}});
-    if(hasResidentSession()&&isHomePage){document.querySelectorAll('.home-hero .hero-actions a,.resident-cta a').forEach(link=>{if(link.getAttribute('href')==='resident-access.html'){link.href='profile.html';link.textContent=localStorage.getItem('templeLanguage')==='kn'?'ನನ್ನ ಪ್ರೊಫೈಲ್':'My profile';}});}
-
-    if(!['redirectupi.html'].includes(file))document.body.insertAdjacentHTML('beforeend',footer(adminPages.has(file)));
-    if(!['redirectupi.html'].includes(file))loadVisitorCounter();
-    if(!adminPages.has(file)&&file!=='pass.html')document.body.insertAdjacentHTML('beforeend',`<a class=\"help-fab\" href=\"help.html\" aria-label=\"Open Resident Help Centre\" title=\"Need help? Open the Resident Help Centre\">?</a>`);
+    if(isHomePage){const heroActions=document.querySelector('.home-hero .hero-actions');if(heroActions)heroActions.insertAdjacentHTML('afterend',`<div class="temple-pooja-fab-wrap"><a class="temple-pooja-fab" href="events.html#nirantara-abhisheka" aria-label="Online Pooja Booking"><span class="temple-pooja-fab__eyebrow">ONLINE</span><span class="temple-pooja-fab__diya" aria-hidden="true">🪔</span><strong>Pooja<br>Booking</strong></a></div>`);}else if(file==='events.html'){const header=document.querySelector('.site-header');if(header)header.insertAdjacentHTML('afterend',`<div class="temple-pooja-home-wrap"><a class="temple-pooja-home" href="main.html" aria-label="Return to temple home"><span aria-hidden="true">⌂</span><strong>Home</strong></a></div>`);}
     if(['main.html','index.html','events.html','gallery.html','annoncements.html','committee.html','terms.html','help.html','404.html'].includes(file))document.body.insertAdjacentHTML('beforeend',`<a class="temple-pooja-fab" href="events.html" aria-label="Online Pooja Booking"><span class="temple-pooja-fab__eyebrow">ONLINE</span><span class="temple-pooja-fab__diya" aria-hidden="true">🪔</span><strong>Pooja<br>Booking</strong></a>`);
     const dropdowns=[...document.querySelectorAll('.site-header .nav-dropdown')];
     dropdowns.forEach(dropdown=>{const summary=dropdown.querySelector('summary');if(summary){summary.addEventListener('click',()=>{if(!dropdown.open)dropdowns.forEach(other=>{if(other!==dropdown)other.open=false;});});}});
