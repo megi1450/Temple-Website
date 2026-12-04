@@ -150,3 +150,10 @@ main.site-content.registration-page{width:min(760px,calc(100% - 2*var(--layout-g
  body .temple-pooja-fab-wrap{position:fixed!important;right:24px!important;bottom:92px!important;z-index:1198!important;width:auto!important;margin:0!important;justify-content:flex-end!important;pointer-events:none!important;}
  body .temple-pooja-fab-wrap .temple-pooja-fab{position:relative!important;right:auto!important;bottom:auto!important;pointer-events:auto!important;}
 }
+
+
+/* Homepage floating controls: fixed to the viewport. Header Help Centre control remains untouched. */
+body .temple-pooja-fab-wrap{position:fixed!important;right:18px!important;bottom:88px!important;left:auto!important;top:auto!important;width:auto!important;margin:0!important;z-index:1198!important;display:flex!important;justify-content:flex-end!important;pointer-events:none!important;}
+body .temple-pooja-fab-wrap .temple-pooja-fab{position:relative!important;right:auto!important;bottom:auto!important;pointer-events:auto!important;}
+body .help-fab{position:fixed!important;right:14px!important;bottom:16px!important;left:auto!important;top:auto!important;z-index:1200!important;display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;}
+@media(max-width:640px){body .temple-pooja-fab-wrap{right:14px!important;bottom:82px!important;}body .help-fab{right:14px!important;bottom:16px!important;}}
