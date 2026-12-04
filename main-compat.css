@@ -231,3 +231,14 @@ body:has(.box) .container{width:min(900px,calc(100% - 36px))!important;max-width
 }
 @media(max-width:390px){.quick-grid{grid-template-columns:1fr}.home-hero__content{width:calc(100% - 28px)!important}.home-section{width:calc(100% - 28px)!important}.home-gallery{grid-template-rows:115px 115px 115px}.gallery-grid{grid-template-columns:1fr!important}.gallery-card img,.gallery-cardB img{height:190px!important}.nav-links{top:104px!important}.cta-button{right:10px!important}.lang-toggle{right:96px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Homepage vertical rhythm: reduce excess blank space between sections. */
+.home-about__inner{padding:44px 0!important}
+.home-section{padding:48px 0!important}
+.home-section[style*="padding-top:0"]{padding-top:0!important}
+@media(max-width:640px){
+ .home-about__inner{padding:26px 0 18px!important}
+ .home-section{padding:30px 0!important}
+ .home-section[style*="padding-top:0"]{padding-top:0!important}
+}
