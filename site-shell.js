@@ -198,6 +198,7 @@
       }
       if(!document.querySelector('.help-fab')){const help=document.createElement('a');help.className='help-fab';help.href='help.html';help.setAttribute('aria-label','Resident Help Centre');help.title='Resident Help Centre';help.textContent='?';document.body.appendChild(help);}
     } else if(file==='events.html'){
+      document.querySelectorAll('.temple-pooja-fab-wrap,.temple-pooja-fab').forEach(el=>el.remove());
       const header=document.querySelector('.site-header');
       if(header&&!document.querySelector('.temple-pooja-home-wrap'))header.insertAdjacentHTML('afterend',`<div class=\"temple-pooja-home-wrap\"><a class=\"temple-pooja-home\" href=\"main.html\" aria-label=\"Return to temple home\"><span aria-hidden=\"true\">⌂</span><strong>Home</strong></a></div>`);
     }
