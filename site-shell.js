@@ -24,7 +24,7 @@
     '404.html':['Page Not Found','The page may have moved or is no longer available.']
   };
   const layoutLayer=document.createElement('link');
-  layoutLayer.rel='stylesheet';layoutLayer.href='site-layout-fixes.css?v=20261204-home-toggle';layoutLayer.dataset.siteLayoutFixes='true';
+  layoutLayer.rel='stylesheet';layoutLayer.href='site-layout-fixes.css?v=20261204-header-restore';layoutLayer.dataset.siteLayoutFixes='true';
   if(!document.querySelector('link[data-site-layout-fixes]')){layoutLayer.setAttribute('data-site-layout-fixes','true');document.head.appendChild(layoutLayer);}
   const $ = (s, root=document) => root.querySelector(s);
   const pageKannada={'events.html':['ಪೂಜೆಗಳು ಮತ್ತು ಸೇವೆಗಳು','ದೇವಾಲಯದಲ್ಲಿ ಲಭ್ಯವಿರುವ ಪೂಜೆಗಳು ಮತ್ತು ಕಾಣಿಕೆ ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ.'],'donations.html':['ನಿವಾಸಿಗಳ ದೇಣಿಗೆಗಳು','ದೇವಾಲಯದ ಚಟುವಟಿಕೆಗಳಿಗೆ ನಿವಾಸಿಗಳಾಗಿ ಕಾಣಿಕೆ ಸಲ್ಲಿಸಿ.'],'gallery.html':['ದೇವಾಲಯದ ಚಿತ್ರಶಾಲೆ','ದೇವಾಲಯದ ಪೂಜೆಗಳು, ಸಮಾರಂಭಗಳು ಮತ್ತು ಸಮುದಾಯದ ಕ್ಷಣಗಳು.'],'annoncements.html':['ಅಧಿಕೃತ ಪ್ರಕಟಣೆಗಳು','ಅರವಿಂದ್ ಓಯಸಿಸ್ ಸಮುದಾಯಕ್ಕಾಗಿ ಪ್ರಕಟಿಸಲಾದ ಮಾಹಿತಿಗಳು.'],'committee.html':['ದೇವಾಲಯ ಸಮಿತಿ','ದೇವಾಲಯದ ಆಡಳಿತ ಮತ್ತು ಅಧಿಕೃತ ಸಂಪರ್ಕ ಮಾಹಿತಿ.'],'history.html':['ನೋಂದಣಿ ಇತಿಹಾಸ','ನಿಮ್ಮ ಹಿಂದಿನ ಪೂಜಾ ನೋಂದಣಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ.'],'form.html':['ಪೂಜೆ ನೋಂದಣಿ','ಕೆಲವು ಸರಳ ಹಂತಗಳಲ್ಲಿ ನಿಮ್ಮ ಸೇವಾ ನೋಂದಣಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.'],'payment.html':['ಪಾವತಿ ಮಾಹಿತಿ','ದೇವಾಲಯದ ಕಾಣಿಕೆಗಳಿಗೆ ಅಧಿಕೃತ ಪಾವತಿ ವಿವರಗಳು.'],'receipt.html':['ನೋಂದಣಿ ರಸೀದಿ','ನಿಮ್ಮ ದೇವಾಲಯದ ನೋಂದಣಿ ಸ್ವೀಕೃತಿ.'],'adminhome.html':['ಆಡಳಿತ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್','ನೋಂದಣಿಗಳು, ನಿವಾಸಿಗಳು ಮತ್ತು ಕಾಣಿಕೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ.'],'flatsort.html':['ನಿವಾಸಿ ಮತ್ತು ಫ್ಲಾಟ್ ದಾಖಲೆಗಳು','ನಿವಾಸಿ ದಾಖಲೆಗಳು ಮತ್ತು ನೋಂದಣಿ ವಿವರಗಳನ್ನು ಹುಡುಕಿ.'],'event.html':['ನೋಂದಣಿ ನಿರ್ವಹಣೆ','ನೋಂದಣಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ವರದಿಗಳನ್ನು ರಫ್ತು ಮಾಡಿ.'],'chart.html':['ಕಾಣಿಕೆ ವರದಿಗಳು','ಕಾರ್ಯಕ್ರಮವಾರು ಕಾಣಿಕೆಗಳ ಸಾರಾಂಶವನ್ನು ವೀಕ್ಷಿಸಿ.'],'donation-verification.html':['ದೇಣಿಗೆ ಪರಿಶೀಲನೆ','ವಹಿವಾಟಿನ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸ್ಥಿತಿಯನ್ನು ನವೀಕರಿಸಿ.'],'terms.html':['ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು','ದೇವಾಲಯದ ವೆಬ್‌ಸೈಟ್ ಮತ್ತು ನಿವಾಸಿ ಸೇವೆಗಳ ಬಳಕೆಯ ನಿಯಮಗಳನ್ನು ಓದಿ.']};
@@ -174,7 +174,7 @@
     if(file==='events.html')document.body.classList.add('events-page');
     if(!document.querySelector('link[data-temple-ux]')){const ux=document.createElement('link');ux.rel='stylesheet';ux.href='ux-improvements.css';ux.dataset.templeUx='true';document.head.appendChild(ux);}
     if(!document.querySelector('link[data-temple-polish]')){const polish=document.createElement('link');polish.rel='stylesheet';polish.href='site-polish.css';polish.dataset.templePolish='true';document.head.appendChild(polish);}
-    if(!document.querySelector('link[data-temple-layout-fixes]')){const layoutFixes=document.createElement('link');layoutFixes.rel='stylesheet';layoutFixes.href='site-layout-fixes.css?v=20261204-home-toggle';layoutFixes.dataset.templeLayoutFixes='true';document.head.appendChild(layoutFixes);}
+    if(!document.querySelector('link[data-temple-layout-fixes]')){const layoutFixes=document.createElement('link');layoutFixes.rel='stylesheet';layoutFixes.href='site-layout-fixes.css?v=20261204-header-restore';layoutFixes.dataset.templeLayoutFixes='true';document.head.appendChild(layoutFixes);}
     if(!document.querySelector('link[data-help-centre-css]')){const helpCss=document.createElement('link');helpCss.rel='stylesheet';helpCss.href='help-centre.css';helpCss.dataset.helpCentreCss='true';document.head.appendChild(helpCss);}
     if(isHomePage){
       if(!document.querySelector('.site-header--home')){
