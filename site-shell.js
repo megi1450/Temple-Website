@@ -174,6 +174,7 @@
     if(file==='events.html')document.body.classList.add('events-page');
     if(!document.querySelector('link[data-temple-ux]')){const ux=document.createElement('link');ux.rel='stylesheet';ux.href='ux-improvements.css';ux.dataset.templeUx='true';document.head.appendChild(ux);}
     if(!document.querySelector('link[data-temple-polish]')){const polish=document.createElement('link');polish.rel='stylesheet';polish.href='site-polish.css';polish.dataset.templePolish='true';document.head.appendChild(polish);}
+    if(!document.querySelector('link[data-temple-layout-fixes]')){const layoutFixes=document.createElement('link');layoutFixes.rel='stylesheet';layoutFixes.href='site-layout-fixes.css?v=20261204-floating-actions';layoutFixes.dataset.templeLayoutFixes='true';document.head.appendChild(layoutFixes);}
     if(!document.querySelector('link[data-help-centre-css]')){const helpCss=document.createElement('link');helpCss.rel='stylesheet';helpCss.href='help-centre.css';helpCss.dataset.helpCentreCss='true';document.head.appendChild(helpCss);}
     if(['main.html','index.html','events.html','gallery.html','annoncements.html','committee.html','terms.html','help.html','404.html'].includes(file))document.body.dataset.area='public';
     if(residentPages.has(file))document.body.dataset.area='resident';
@@ -193,6 +194,7 @@
     if(!['redirectupi.html'].includes(file))document.body.insertAdjacentHTML('beforeend',footer(adminPages.has(file)));
     if(!['redirectupi.html'].includes(file))loadVisitorCounter();
     if(!adminPages.has(file)&&file!=='pass.html')document.body.insertAdjacentHTML('beforeend',`<a class=\"help-fab\" href=\"help.html\" aria-label=\"Open Resident Help Centre\" title=\"Need help? Open the Resident Help Centre\">?</a>`);
+    if(document.body.dataset.area==='public')document.body.insertAdjacentHTML('beforeend',`<div class=\"temple-quick-dock\" aria-label=\"Quick temple actions\"><button class=\"temple-menu-fab\" type=\"button\" aria-label=\"Open main menu\" aria-expanded=\"false\"><span class=\"temple-menu-fab__icon\" aria-hidden=\"true\"><i></i><i></i><i></i></span><span class=\"temple-menu-fab__label\">MENU</span></button><a class=\"temple-pooja-fab\" href=\"events.html\" aria-label=\"Online Pooja Booking\"><span class=\"temple-pooja-fab__eyebrow\">ONLINE</span><span class=\"temple-pooja-fab__diya\" aria-hidden=\"true\">🪔</span><strong> Pooja<br>Booking</strong></a></div>`);
     const dropdowns=[...document.querySelectorAll('.site-header .nav-dropdown')];
     dropdowns.forEach(dropdown=>{const summary=dropdown.querySelector('summary');if(summary){summary.addEventListener('click',()=>{if(!dropdown.open)dropdowns.forEach(other=>{if(other!==dropdown)other.open=false;});});}});
     const closeNavigation=()=>{dropdowns.forEach(dropdown=>dropdown.open=false);const header=$('.site-header');const navToggle=header&&$('.nav-toggle',header);if(header){header.classList.remove('menu-open');if(navToggle){navToggle.setAttribute('aria-expanded','false');navToggle.textContent='☰';}}};
@@ -200,6 +202,7 @@
     document.addEventListener('keydown',event=>{if(event.key==='Escape')closeNavigation();});
     document.querySelectorAll('.site-nav a').forEach(link=>link.addEventListener('click',()=>{const header=link.closest('.site-header');if(header){header.classList.remove('menu-open');const navToggle=$('.nav-toggle',header);if(navToggle){navToggle.setAttribute('aria-expanded','false');navToggle.textContent='☰';}}dropdowns.forEach(dropdown=>dropdown.open=false);}));
     const toggle=$('.nav-toggle');if(toggle){toggle.addEventListener('click',()=>{const header=toggle.closest('.site-header');const open=header.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰';});}
+    const floatingMenu=$('.temple-menu-fab');if(floatingMenu){floatingMenu.addEventListener('click',()=>{const headerToggle=$('.site-header .nav-toggle');if(headerToggle)headerToggle.click();const expanded=headerToggle?.getAttribute('aria-expanded')==='true';floatingMenu.setAttribute('aria-expanded',String(expanded));floatingMenu.classList.toggle('is-open',expanded);});}
     document.querySelectorAll('[data-language-toggle]').forEach(btn=>btn.addEventListener('click',()=>window.toggleLanguage()));
     document.querySelectorAll('[data-logout]').forEach(btn=>btn.addEventListener('click',()=>{['email','flatNumber','input','residentName','residentDocId','residentSessionAt','residentUid'].forEach(k=>localStorage.removeItem(k));location.href='login.html';}));
     document.querySelectorAll('[data-admin-logout]').forEach(btn=>btn.addEventListener('click',()=>{sessionStorage.removeItem('login');location.href='pass.html';}));
