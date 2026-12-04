@@ -242,3 +242,6 @@ body:has(.box) .container{width:min(900px,calc(100% - 36px))!important;max-width
  .home-section{padding:30px 0!important}
  .home-section[style*="padding-top:0"]{padding-top:0!important}
 }
+
+/* Reduce only the empty space below the Temple committee link. */
+#temple-history .home-about__inner{padding-bottom:12px!important}
