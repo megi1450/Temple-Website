@@ -91,3 +91,11 @@ main.site-content.registration-page{width:min(760px,calc(100% - 2*var(--layout-g
  #registrationForm.portal-form,.site-content form.portal-form{padding:17px 13px!important}
 }
 @media(prefers-reduced-motion:reduce){.site-content .quick-card{transition:none!important}}
+
+/* Website visitor statistics strip */
+.site-visitor-stats{width:min(1180px,calc(100% - 40px));margin:34px auto 0;padding:17px 22px;background:#102333;color:#edf5fb;border:1px solid rgba(115,160,183,.22);border-radius:14px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-sizing:border-box;font-family:inherit}
+.site-visitor-stats__row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0}
+.site-visitor-stats__label{font-size:clamp(13px,1.5vw,17px);font-weight:600;color:#e5eef5}
+.site-visitor-stats__count{display:inline-flex;align-items:center;justify-content:center;min-width:82px;padding:7px 15px;border-radius:999px;background:#078bc7;color:#fff;font-size:clamp(17px,2vw,22px);font-weight:800;font-variant-numeric:tabular-nums}
+.site-visitor-stats__date{font-size:clamp(13px,1.5vw,17px);color:#fff;font-weight:700;text-align:right}
+@media(max-width:640px){.site-visitor-stats{width:calc(100% - 28px);margin-top:24px;padding:15px;grid-template-columns:1fr;gap:12px}.site-visitor-stats__row{align-items:flex-start}.site-visitor-stats__label{max-width:58%}.site-visitor-stats__date{max-width:48%}}
