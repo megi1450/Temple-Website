@@ -143,3 +143,10 @@ main.site-content.registration-page{width:min(760px,calc(100% - 2*var(--layout-g
  .site-header--home .site-actions .help-button,.site-header--home .site-actions .account-button{width:38px;height:38px;min-width:38px;min-height:38px;}
  .site-header--home .nav-toggle{width:40px;height:38px;min-width:40px;}
 }
+
+
+/* Requested floating homepage shortcuts: booking above Help Centre. */
+@media(min-width:0px){
+ body .temple-pooja-fab-wrap{position:fixed!important;right:24px!important;bottom:92px!important;z-index:1198!important;width:auto!important;margin:0!important;justify-content:flex-end!important;pointer-events:none!important;}
+ body .temple-pooja-fab-wrap .temple-pooja-fab{position:relative!important;right:auto!important;bottom:auto!important;pointer-events:auto!important;}
+}
