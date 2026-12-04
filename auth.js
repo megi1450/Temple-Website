@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.12.0/firebase-app.js';
-import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/9.12.0/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/9.12.0/firebase-firestore.js';
 const form=document.getElementById('residentAccessForm');
 const status=document.getElementById('authStatus');
 const mode=document.body.dataset.authMode;
@@ -20,6 +20,8 @@ form?.addEventListener('submit',async e=>{e.preventDefault();const flatNumber=fo
   }
   if(!flatSnap.exists()){show('No flat record was found for this number.');return;}
   if(!residentSnap.exists()){show('No resident record matches this flat, name and email. Please check your details.');return;}
+  const loginCounterRef=doc(db,'siteMetrics','visitorCounter');
+  await runTransaction(db,async tx=>{const counterSnap=await tx.get(loginCounterRef);const current=Number(counterSnap.exists()?counterSnap.data().totalLogins:0)||0;tx.set(loginCounterRef,{totalLogins:current+1,lastLoginCountUpdated:serverTimestamp()},{merge:true});});
   localStorage.setItem('flatNumber',flatNumber);localStorage.setItem('residentName',residentName);localStorage.setItem('email',email);localStorage.setItem('residentDocId',id);localStorage.setItem('input','true');location.href='main.html';
  }catch(error){console.error('Resident access failed:',error);show('Could not connect to the temple resident database. Please try again.');}finally{setBusy(false);}
 });
