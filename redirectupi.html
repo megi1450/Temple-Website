@@ -6,8 +6,9 @@
 <link rel="stylesheet" href="redesign.css">
 <link rel="stylesheet" href="main-compat.css">
 <link rel="stylesheet" href="responsive-site.css?v=20261202-1">
+<link rel="stylesheet" href="payment-outage.css?v=20261217-1">
 </head>
-    <body onload="redirecttoupi()">
+    <body data-payment-outage-auto>
         <center>
             <br>
             <br>
@@ -20,16 +21,8 @@
             <h3>Note: Once you have been redirected you can leave the page.</h3>
         </center>
         <script>
-            function redirecttoupi() {
-    const upiId = "0798062a0170493.bqr@kotak"; // Your UPI ID
-    const receiverName = "ARVIND OASIS APARTMENTS OWNERS ASSOCIATION TEMPLE"; // UPI holder name
 
-    // Creating the UPI payment link without amount
-    const upiPaymentLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(receiverName)}`;
-
-    // Redirecting the user to their UPI app
-    window.location.href = upiPaymentLink;
-}
         </script>
-    </body>
+    <script src="payment-outage.js?v=20261217-1"></script>
+</body>
 </html>
