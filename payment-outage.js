@@ -1,5 +1,5 @@
 (() => {
-  const message = 'Currently, contributions or payments through this website are temporarily out of service. This service will resume soon. Please make payments using the QR code scanner available at the temple premises.';
+  const message = 'Currently, contributions or payments through this website are temporarily out of service. We apologise for the inconvenience. This service will resume soon. Until then, please make payments using the QR code scanner available at the temple premises.';
   function showPaymentOutageNotice() {
     let overlay = document.getElementById('paymentOutageOverlay');
     if (!overlay) {
