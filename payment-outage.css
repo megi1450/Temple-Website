@@ -1,5 +1,5 @@
 /* Temporary notice for online temple contributions and payments. */
-.payment-outage-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(24,17,17,.62);backdrop-filter:blur(3px)}
+.payment-outage-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(24,17,17,.62);backdrop-filter:blur(3px)}
 .payment-outage-overlay[hidden]{display:none!important}
 .payment-outage-dialog{width:min(100%,440px);background:#fffdf8;border:1px solid #e8dccb;border-radius:18px;padding:28px 24px;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.28);font-family:inherit}
 .payment-outage-icon{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 14px;border-radius:50%;background:#fff0d6;color:#8b5b22;font-size:25px;font-weight:800}
