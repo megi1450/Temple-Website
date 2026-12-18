@@ -6,23 +6,12 @@
 <link rel="stylesheet" href="redesign.css">
 <link rel="stylesheet" href="main-compat.css">
 <link rel="stylesheet" href="responsive-site.css?v=20261202-1">
-<link rel="stylesheet" href="payment-outage.css?v=20261217-1">
 </head>
-    <body data-payment-outage-auto>
-        <center>
-            <br>
-            <br>
-            <h1>Online Payment Temporarily Unavailable</h1>
-            <h2>Payments through this website are temporarily unavailable.</h2>
-            
-            <br>
-            <br>
-            <br>
-            <h3>Please use the QR code scanner available at the temple premises.</h3>
-        </center>
+    <body>
+        <center><br><h2>Redirecting to the temple's ICICI UPI payment…</h2><p>If your UPI app does not open, use the Temple Donations page.</p></center>
         <script>
 
         </script>
-    <script src="payment-outage.js?v=20261217-1"></script>
+<script>const p="MSARVINDOASISAPARTMENTOWNERSASSOCIATIONTEMPLE.eazypay@icici";const n="M/S.ARVIND OASIS APARTMENT OWNERS ASSOCIATION TEMPLE";window.location.href="upi://pay?"+new URLSearchParams({pa:p,pn:n,cu:"INR"}).toString();</script>
 </body>
 </html>
