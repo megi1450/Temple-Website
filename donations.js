@@ -51,13 +51,6 @@ function formatAmountForPdf(value) {
   // jsPDF's built-in Helvetica font may not include the Indian rupee glyph.
   return 'INR ' + new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
 }
-const UPI_PAYMENT_BASE = 'upi://pay?pa=MSARVINDOASISAPARTMENTOWNERSASSOCIATIONTEMPLE.eazypay%40icici&pn=M%2FS.ARVIND%20OASIS%20APARTMENT%20OWNERS%20ASSOCIATION%20TEMPLE&cu=INR';
-function refreshUpiPaymentLink() {
-  const amountText = $('donationAmount').value.trim();
-  const amount = Number(amountText);
-  const valid = amountText && Number.isFinite(amount) && amount >= 1;
-  $('openUpiButton').href = UPI_PAYMENT_BASE + (valid ? '&am=' + encodeURIComponent(amount.toFixed(2)) : '');
-}
 function setStatus(message, isError) {
   $('formStatus').textContent = message || '';
   $('formStatus').style.color = isError ? '#a00000' : '#256029';
@@ -164,7 +157,6 @@ function showReceipt(record) {
     donationForm.reset();
     $('donationDate').value = todayInIndia();
     $('donationAmount').value = '';
-    refreshUpiPaymentLink();
     $('flatNumber').value = localStorage.getItem('flatNumber') || '';
     $('donorName').value = localStorage.getItem('residentName') || '';
     setStatus('', false);
@@ -327,17 +319,6 @@ async function initializeDonationPage() {
   $('flatNumber').value = flatNumber;
   $('donorName').value = residentName || '';
   $('donationDate').value = todayInIndia();
-  refreshUpiPaymentLink();
-  $('donationAmount').addEventListener('input', refreshUpiPaymentLink);
-  $('openUpiButton').addEventListener('click', (event) => {
-    const amountText = $('donationAmount').value.trim();
-    const amount = Number(amountText);
-    if (!amountText || !Number.isFinite(amount) || amount < 1) {
-      event.preventDefault();
-      setStatus('Enter the donation amount (at least ₹1) before opening your UPI app.', true);
-      $('donationAmount').focus();
-    }
-  });
   $('utrNumber').addEventListener('input', (event) => {
     event.target.value = event.target.value.replace(/\D/g, '').slice(0, 12);
   });
