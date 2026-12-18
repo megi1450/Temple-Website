@@ -1,6 +1,6 @@
 (function () {
-  const UPI_ID = '0798062a0170493.bqr@kotak';
-  const PAYEE = 'ARVIND OASIS APARTMENTS OWNERS ASSOCIATION TEMPLE';
+  const UPI_ID = 'MSARVINDOASISAPARTMENTOWNERSASSOCIATIONTEMPLE.eazypay@icici';
+  const PAYEE = 'M/S.ARVIND OASIS APARTMENT OWNERS ASSOCIATION TEMPLE';
   const FIREBASE_CONFIG = { apiKey: 'AIzaSyBKtqm0KzMmX4cCqT3PhGI2aFcF3LSXnEk', authDomain: 'ao-temple.firebaseapp.com', projectId: 'ao-temple', storageBucket: 'ao-temple.appspot.com', messagingSenderId: '426167530682', appId: '1:426167530682:web:848a4cb0ceee2ce05cfe83' };
   window.startSevaRegistration = function (seva, amount, destination) {
     const url = new URL('seva-payment.html', window.location.href);
