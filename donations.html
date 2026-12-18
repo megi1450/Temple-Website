@@ -86,8 +86,9 @@
 <link rel="stylesheet" href="redesign.css">
 <link rel="stylesheet" href="main-compat.css">
 <link rel="stylesheet" href="responsive-site.css?v=20261202-1">
+<link rel="stylesheet" href="payment-outage.css?v=20261217-2">
 </head>
-<body>
+<body data-payment-outage-auto>
   <div id="pageLoader" class="donation-loader"><div class="hundi-loader-art" aria-hidden="true"><span class="hundi-coin coin-one">₹</span><span class="hundi-coin coin-two">₹</span><span class="hundi-coin coin-three">₹</span><svg class="hundi-pot" viewBox="0 0 100 82" role="presentation"><path d="M27 25 Q50 16 73 25 L82 39 Q80 66 50 72 Q20 66 18 39 Z" fill="#8b0000" stroke="#d6a84d" stroke-width="3"/><path d="M25 29 Q50 37 75 29" fill="none" stroke="#f5d98a" stroke-width="3"/><path d="M35 22 Q50 15 65 22" fill="none" stroke="#f5d98a" stroke-width="5" stroke-linecap="round"/><path d="M42 45 Q50 38 58 45 M50 42 V58" fill="none" stroke="#f5d98a" stroke-width="2.5" stroke-linecap="round"/></svg><span class="hundi-spark spark-one">✦</span><span class="hundi-spark spark-two">✧</span></div><div id="loaderText">Offering with devotion...</div></div>
   <header class="hamburger2">
     <img src="assets/logos/logo3.avif" class="hlogo" alt="Temple logo">
@@ -149,7 +150,7 @@
               </div>
             </div>
             <div class="donation-actions">
-              <a class="donation-action secondary" id="openUpiButton" href="upi://pay?pa=0798062a0170493.bqr%40kotak&amp;pn=ARVIND%20OASIS%20APARTMENTS%20OWNERS%20ASSOCIATION%20TEMPLE&amp;cu=INR">Pay by UPI</a>
+              <a class="donation-action secondary" id="openUpiButton" href="upi://pay?pa=MSARVINDOASISAPARTMENTOWNERSASSOCIATIONTEMPLE.eazypay%40icici&amp;pn=M%2FS.ARVIND%20OASIS%20APARTMENT%20OWNERS%20ASSOCIATION%20TEMPLE&amp;cu=INR">Pay by UPI</a>
               <button id="submitDonation" class="donation-action" type="submit">Submit Donation Details</button>
             </div>
             <div id="formStatus" class="donation-status" role="status" aria-live="polite"></div>
@@ -205,5 +206,6 @@
   <script type="module" src="donations.js?v=20261109-fix3"></script>
 
 <script src="site-shell.js?v=20261109-fix3"></script>
+<script src="payment-outage.js?v=20261217-2"></script>
 </body>
 </html>
