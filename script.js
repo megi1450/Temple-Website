@@ -109,8 +109,8 @@ function handleOccasionSelect(value) {
 }
 
 function redirectToUPI() {
-    const upiId = "0798062a0170493.bqr@kotak"; // Your UPI ID
-    const receiverName = "ARVIND OASIS APARTMENTS OWNERS ASSOCIATION TEMPLE"; // UPI holder name
+    const upiId = "MSARVINDOASISAPARTMENTOWNERSASSOCIATIONTEMPLE.eazypay@icici"; // Your UPI ID
+    const receiverName = "M/S.ARVIND OASIS APARTMENT OWNERS ASSOCIATION TEMPLE"; // UPI holder name
 
     // Creating the UPI payment link without amount
     const upiPaymentLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(receiverName)}`;
