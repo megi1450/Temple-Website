@@ -51,7 +51,7 @@ function formatAmountForPdf(value) {
   // jsPDF's built-in Helvetica font may not include the Indian rupee glyph.
   return 'INR ' + new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
 }
-const UPI_PAYMENT_BASE = 'upi://pay?pa=0798062a0170493.bqr%40kotak&pn=ARVIND%20OASIS%20APARTMENTS%20OWNERS%20ASSOCIATION%20TEMPLE&cu=INR';
+const UPI_PAYMENT_BASE = 'upi://pay?pa=MSARVINDOASISAPARTMENTOWNERSASSOCIATIONTEMPLE.eazypay%40icici&pn=M%2FS.ARVIND%20OASIS%20APARTMENT%20OWNERS%20ASSOCIATION%20TEMPLE&cu=INR';
 function refreshUpiPaymentLink() {
   const amountText = $('donationAmount').value.trim();
   const amount = Number(amountText);
